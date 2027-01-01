@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { hasError } from "../../utils/diagnostics.js";
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { emitDocumentWithDiagnostics } from "../../utils/test-host.js";
 import { countKey } from "../../utils/document.js";
 import { referencesIn } from "../../utils/references.js";
@@ -243,7 +243,7 @@ describe("Property: nested depth", () => {
     let refsChecked = 0;
 
     await fc.assert(
-      fc.asyncProperty(generated, async ({ code, depth, cycle }) => {
+      fc.property(generated, async ({ code, depth, cycle }) => {
         if (depth >= 4) deep++;
         if (cycle !== "none") cyclic++;
 
@@ -306,7 +306,7 @@ describe("Property: nested depth", () => {
     let markersCounted = 0;
 
     await fc.assert(
-      fc.asyncProperty(generated, async ({ code, depth, markers, twiceUsed }) => {
+      fc.property(generated, async ({ code, depth, markers, twiceUsed }) => {
         if (depth >= 4) deep++;
         if (twiceUsed > 0) promoted++;
 
@@ -366,7 +366,7 @@ describe("Property: nested depth", () => {
     let emptyEnum = 0;
 
     await fc.assert(
-      fc.asyncProperty(generated, async ({ code, depth, aux }) => {
+      fc.property(generated, async ({ code, depth, aux }) => {
         const { doc, diagnostics } = await emitDocumentWithDiagnostics(code);
 
         // The unrepresentable cycle is reported as an error, and a document

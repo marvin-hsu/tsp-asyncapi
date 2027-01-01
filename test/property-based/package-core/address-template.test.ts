@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import fc from "fast-check";
+import * as fc from "fast-check";
 import {
   checkAddress,
   parseAddressParameters,
@@ -98,11 +98,11 @@ function hasRepeat(list: readonly string[]): boolean {
 }
 
 describe("Unit: channel address — legal addresses", () => {
-  it("accepts a built address, and parses back the names it was built from", () => {
+  it("accepts a built address, and parses back the names it was built from", async () => {
     let twoOrMoreParams = 0;
     let repeatedName = 0;
 
-    fc.assert(
+    await fc.assert(
       fc.property(segments, (parts) => {
         const address = render(parts);
         const expected = names(parts);
@@ -125,12 +125,12 @@ describe("Unit: channel address — legal addresses", () => {
 });
 
 describe("Unit: channel address — rejected addresses", () => {
-  it("rejects a stray brace and a nested expression", () => {
+  it("rejects a stray brace and a nested expression", async () => {
     let strayOpen = 0;
     let strayClose = 0;
     let nested = 0;
 
-    fc.assert(
+    await fc.assert(
       fc.property(
         segmentsWithParam,
         fc.constantFrom("open", "close", "nest"),
@@ -199,11 +199,11 @@ describe("Unit: channel address — arbitrary text", () => {
       .map((pieces) => pieces.join("")),
   );
 
-  it("answers for any text, and never accepts an address it parses a bad name from", () => {
+  it("answers for any text, and never accepts an address it parses a bad name from", async () => {
     let accepted = 0;
     let rejected = 0;
 
-    fc.assert(
+    await fc.assert(
       fc.property(arbitraryAddress, (address) => {
         const problem = checkAddress(address);
         const parsed = parseAddressParameters(address);

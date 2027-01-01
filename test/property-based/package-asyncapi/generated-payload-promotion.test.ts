@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { expectNoErrors } from "../../utils/diagnostics.js";
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { listServices, type Model, type Program } from "@typespec/compiler";
 import { AsyncAPITester } from "#emitter/testing.js";
 import { buildAsyncAPIDocument } from "#emitter/pipeline.js";
@@ -154,7 +154,7 @@ describe("Property: a generated payload is shared only when it repeats", () => {
     let withBoth = 0;
 
     await fc.assert(
-      fc.asyncProperty(assignments, async (drawn) => {
+      fc.property(assignments, async (drawn) => {
         const doc = await documentOf(drawn);
         const uses = usesOf(drawn);
 

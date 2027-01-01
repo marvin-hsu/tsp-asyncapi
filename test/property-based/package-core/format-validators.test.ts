@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { isAbsoluteUrl } from "#core/decorators/absolute-url.js";
 import { isRuntimeExpression } from "#core/decorators/runtime-expression.js";
 
@@ -30,10 +30,10 @@ describe("Unit: absolute URL — whitespace", () => {
     "\ufeff",
   );
 
-  it("rejects a legal URL that carries a whitespace character", () => {
+  it("rejects a legal URL that carries a whitespace character", async () => {
     let parserAccepts = 0;
 
-    fc.assert(
+    await fc.assert(
       fc.property(fc.webUrl(), whitespace, fc.nat(), (url, space, offset) => {
         const at = offset % (url.length + 1);
         const spaced = `${url.slice(0, at)}${space}${url.slice(at)}`;
@@ -85,11 +85,11 @@ describe("Unit: absolute URL — scheme", () => {
    * with a scheme and an authority, or a scheme and an opaque body, is
    * absolute. Text holding no colon names no scheme, so it is not.
    */
-  it("accepts a built URL of any scheme and refuses text naming no scheme", () => {
+  it("accepts a built URL of any scheme and refuses text naming no scheme", async () => {
     let accepted = 0;
     let rejected = 0;
 
-    fc.assert(
+    await fc.assert(
       fc.property(absoluteUrl, notAbsolute, (url, text) => {
         accepted++;
         expect(isAbsoluteUrl(url)).toBe(true);
@@ -133,12 +133,12 @@ const pointerBody = fc.oneof(
 const LINE_TERMINATORS = /[\n\r\u2028\u2029]/;
 
 describe("Unit: runtime expression — the grammar accepts what it builds", () => {
-  it("accepts every expression built from the grammar", () => {
+  it("accepts every expression built from the grammar", async () => {
     let emptyPointer = 0;
     let carriesTilde = 0;
     let carriesTerminator = 0;
 
-    fc.assert(
+    await fc.assert(
       fc.property(source, pointerBody, (which, body) => {
         const pointer = body === "" ? "" : `/${body}`;
         const expression = `$message.${which}#${pointer}`;
@@ -184,8 +184,8 @@ describe("Unit: runtime expression — one break refuses the whole value", () =>
       },
     ];
 
-  it.each(BREAKAGES)("refuses an expression with $kind", ({ break: damage }) => {
-    fc.assert(
+  it.each(BREAKAGES)("refuses an expression with $kind", async ({ break: damage }) => {
+    await fc.assert(
       fc.property(source, pointerBody, (which, body) => {
         const pointer = body === "" ? "" : `/${body}`;
         expect(isRuntimeExpression(damage(which, pointer))).toBe(false);
@@ -194,8 +194,8 @@ describe("Unit: runtime expression — one break refuses the whole value", () =>
     );
   });
 
-  it("refuses a pointer that opens without a slash", () => {
-    fc.assert(
+  it("refuses a pointer that opens without a slash", async () => {
+    await fc.assert(
       fc.property(
         source,
         // Dropping the slash breaks the value only when a body follows it and

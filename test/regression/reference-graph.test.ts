@@ -34,7 +34,7 @@ function resolve(document: unknown, pointer: string): unknown {
   // A raw schema may carry a reference in its own format. Only a local
   // pointer is this suite's business.
   if (!pointer.startsWith("#/")) return undefined;
-  let node: unknown = document;
+  let node = document;
   for (const raw of pointer.slice(2).split("/")) {
     const token = decodeURIComponent(raw).replaceAll("~1", "/").replaceAll("~0", "~");
     if (node === null || typeof node !== "object") return undefined;

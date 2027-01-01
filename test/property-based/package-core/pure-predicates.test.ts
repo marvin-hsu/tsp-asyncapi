@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { missingFields } from "#core/decorators/bindings/fields.js";
 import { localRef } from "#core/decorators/messages/raw-schema.js";
 import { LOCAL_REF_PREFIX } from "#core/constants.js";
@@ -56,11 +56,11 @@ describe("Unit: missingFields — set semantics", () => {
     maxLength: FIELD_NAMES.length,
   });
 
-  it("answers with a subset of the required list, in order and without repeats", () => {
+  it("answers with a subset of the required list, in order and without repeats", async () => {
     let reportedSome = 0;
     let reportedNone = 0;
 
-    fc.assert(
+    await fc.assert(
       fc.property(writtenObject, requiredList, (value, required) => {
         const answer = missingFields(value, required);
 
@@ -102,11 +102,11 @@ describe("Unit: localRef — a sibling key beside the reference", () => {
    * schema is written by an author, so a `$ref` can arrive with other keys
    * beside it, and the answer must not depend on them.
    */
-  it("answers the same whatever keys sit beside the reference", () => {
+  it("answers the same whatever keys sit beside the reference", async () => {
     let withSiblings = 0;
     let alone = 0;
 
-    fc.assert(
+    await fc.assert(
       fc.property(
         localReference,
         fc.dictionary(

@@ -7,13 +7,17 @@ allowBuilds:
   esbuild: true
 
 minimumReleaseAgeExclude:
-  - "@typespec/protobuf@0.87.0"
-  - "@typespec/compiler@1.17.0"
+  - "@typespec/protobuf@0.89.0"
+  - "@typespec/compiler@1.19.0"
 
 overrides:
   # DoS in qs.stringify, reached through @stryker-mutator/core. A patch
   # release inside the range its parent already asks for.
   qs: ">=6.15.2"
+  # ReDoS in semver range parsing (GHSA-rfgr-cjwv-66j6), reached through
+  # @microsoft/api-extractor and @rushstack/node-core-library (`~7.7.4`).
+  # 7.8.6 is a backward-compatible 7.x minor already in the tree.
+  semver: ">=7.8.6"
   # The three vite advisories are fixed from 6.4.3, and `vitepress@1.6.4`
   # asks for `vite ^5.4.14`. Forcing 6.4.3 does clear the audit, and it
   # breaks `pnpm docs:build`: vitepress 1.x builds on Rollup, and vite from

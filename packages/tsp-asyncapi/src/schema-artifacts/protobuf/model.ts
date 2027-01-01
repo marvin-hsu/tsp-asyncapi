@@ -696,7 +696,7 @@ function takesOptionalLabel(property: ModelProperty, repeated: boolean): boolean
  *
  * @param type - The type to judge
  */
-function isArrayInstance(type: Type): type is Model {
+function isArrayInstance(type: Type): type is Model & { readonly name: "Array" } {
   return type.kind === "Model" && type.name === "Array" && type.namespace?.name === "TypeSpec";
 }
 

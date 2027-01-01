@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { compileWithProtobuf, descriptorOf, renderNamed } from "../../utils/protobuf-parity.js";
 
 /**
@@ -177,7 +177,7 @@ describe("Property: a Protobuf payload holds the closure of its message", () => 
     let withExcludedModel = 0;
 
     await fc.assert(
-      fc.asyncProperty(graphs, async (graph) => {
+      fc.property(graphs, async (graph) => {
         await expectClosure(graph);
         for (const root of graph.keys()) {
           roots++;

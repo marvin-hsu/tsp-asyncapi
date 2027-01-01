@@ -194,7 +194,7 @@ export function localRef(value: unknown): string | undefined {
   if (!isPlainObject(value)) {
     return undefined;
   }
-  const ref: unknown = value[REF_KEY];
+  const ref = value[REF_KEY];
   if (typeof ref !== "string" || !ref.startsWith(LOCAL_REF_PREFIX)) {
     return undefined;
   }

@@ -26,7 +26,7 @@
  * there.
  */
 
-import { createRule, paramMessage, type Model } from "@typespec/compiler";
+import { createRule, paramMessage } from "@typespec/compiler";
 import { getChannel, getOperationAction, listMessages } from "../decorators/index.js";
 import { owningChannelTarget } from "../resolve/channels/scope.js";
 import { channelMessageModels, operationSides } from "../resolve/operation-models.js";
@@ -73,7 +73,7 @@ export const operationWithoutMessageRule = createRule({
         // `resolveMessageRefs` applies the message filter downstream, so the
         // same filter is applied here rather than assumed.
         const { request } = operationSides(program, operation, action);
-        if (request.some((model: Model) => messages.has(model))) return;
+        if (request.some((model) => messages.has(model))) return;
 
         if (channelMessageModels(program, target).length === 0) return;
 

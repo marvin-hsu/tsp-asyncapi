@@ -36,7 +36,7 @@
 ## 環境需求
 
 - Node.js >= 22
-- [pnpm](https://pnpm.io/)（`devEngines` 欄位鎖定 ^11）
+- [pnpm](https://pnpm.io/)（`devEngines` 欄位鎖定 12）
 
 ## 安裝
 

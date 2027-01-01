@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { text } from "#core/optional-fields.js";
 
 /**
@@ -40,11 +40,11 @@ describe("Unit: optional fields — text", () => {
    * module already states, so a change to that rule could move both sides
    * together and hide a regression.
    */
-  it("holds the drawn body whatever whitespace is wrapped around it", () => {
+  it("holds the drawn body whatever whitespace is wrapped around it", async () => {
     let padded = 0;
     let bare = 0;
 
-    fc.assert(
+    await fc.assert(
       fc.property(
         fc.string({ minLength: 1 }),
         whitespaceRun,
@@ -70,8 +70,8 @@ describe("Unit: optional fields — text", () => {
     expect(bare).toBeGreaterThan(0);
   });
 
-  it("spreads nothing for text that is only whitespace", () => {
-    fc.assert(
+  it("spreads nothing for text that is only whitespace", async () => {
+    await fc.assert(
       fc.property(fc.string({ minLength: 1 }), whitespaceRun, (key, blank) => {
         // An empty run is the empty string, which reaches the same answer.
         expect(text(key, blank)).toEqual({});

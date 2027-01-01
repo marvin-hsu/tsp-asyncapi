@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { hasError } from "../../utils/diagnostics.js";
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { emitDocumentWithDiagnostics } from "../../utils/test-host.js";
 import { schemaOf, schemasOf } from "../../utils/document.js";
 import { byCodePoint } from "../../utils/sort.js";
@@ -72,7 +72,7 @@ describe("Integration: Schemas — declared property coverage", () => {
     let ownPropsNotDeclaredSet = 0;
 
     await fc.assert(
-      fc.asyncProperty(harness.chainArb, async ({ levels, useIndexer }) => {
+      fc.property(harness.chainArb, async ({ levels, useIndexer }) => {
         const declared = harness.normalize(levels);
         const { doc, diagnostics } = await emitDocumentWithDiagnostics(
           harness.render(declared, useIndexer),

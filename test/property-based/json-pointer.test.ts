@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import fc from "fast-check";
+import * as fc from "fast-check";
 import {
   channelMessageRef,
   componentsSchemaRef,
@@ -58,10 +58,10 @@ function schemaDoc(key: string): unknown {
 }
 
 describe("Unit: JSON Pointer — round-trip properties", () => {
-  it("resolves the reference it built for any schema key", () => {
+  it("resolves the reference it built for any schema key", async () => {
     let escaped = 0;
 
-    fc.assert(
+    await fc.assert(
       fc.property(pointerKey, (key) => {
         if (needsEscaping(key)) escaped++;
         expect(resolvesInDocument(schemaDoc(key), componentsSchemaRef(key))).toBe(true);
@@ -74,10 +74,10 @@ describe("Unit: JSON Pointer — round-trip properties", () => {
     expect(escaped).toBeGreaterThan(0);
   });
 
-  it("resolves the two-token reference it built for a channel message", () => {
+  it("resolves the two-token reference it built for a channel message", async () => {
     let bothEscaped = 0;
 
-    fc.assert(
+    await fc.assert(
       fc.property(pointerKey, pointerKey, (channelId, messageKey) => {
         if (needsEscaping(channelId) && needsEscaping(messageKey)) bothEscaped++;
         const doc = {
@@ -127,10 +127,10 @@ describe("Unit: JSON Pointer — reader properties", () => {
   ];
   const inheritedName = fc.constantFrom(...inheritedNames);
 
-  it("reports no hit for a key the document does not hold", () => {
+  it("reports no hit for a key the document does not hold", async () => {
     let inherited = 0;
 
-    fc.assert(
+    await fc.assert(
       fc.property(pointerKey, fc.oneof(pointerKey, inheritedName), (held, asked) => {
         const ref = componentsSchemaRef(asked);
         const token = ref.slice(COMPONENTS_SCHEMA_REF_PREFIX.length);
@@ -149,11 +149,11 @@ describe("Unit: JSON Pointer — reader properties", () => {
     expect(inherited).toBeGreaterThan(0);
   });
 
-  it("accepts the percent-encoded form of a reference it built, and never throws", () => {
+  it("accepts the percent-encoded form of a reference it built, and never throws", async () => {
     let encodedDiffers = 0;
     let decodeThrew = 0;
 
-    fc.assert(
+    await fc.assert(
       fc.property(pointerKey, (key) => {
         const doc = schemaDoc(key);
         const token = componentsSchemaRef(key).slice(COMPONENTS_SCHEMA_REF_PREFIX.length);

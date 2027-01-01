@@ -9,8 +9,6 @@
  */
 
 import { describe, expect, it } from "vitest";
-import type { Model } from "@typespec/compiler";
-import type { ExternalSchemaArtifact } from "tsp-asyncapi-core";
 import { createProtobufProvider } from "#emitter/schema-artifacts/protobuf.js";
 import { compileWithProtobuf } from "../../../../utils/protobuf-parity.js";
 
@@ -46,7 +44,7 @@ async function identitiesOf(source: string): Promise<Map<string, string>> {
 
   expect(collected.refused).toBe(false);
   const found = new Map<string, string>();
-  const payloads: ReadonlyMap<Model, ExternalSchemaArtifact> = collected.artifacts.payloadFor;
+  const payloads = collected.artifacts.payloadFor;
   for (const [model, artifact] of payloads) found.set(model.name, artifact.identity);
   return found;
 }

@@ -19,7 +19,6 @@
  */
 
 import {
-  Enum,
   ModelProperty,
   Program,
   getLifecycleVisibilityEnum,
@@ -50,7 +49,7 @@ export function shouldEmitProperty(
   prop: ModelProperty,
   diagnostics: SchemaDiagnostics,
 ): boolean {
-  const lifecycle: Enum = getLifecycleVisibilityEnum(program);
+  const lifecycle = getLifecycleVisibilityEnum(program);
   const active = getVisibilityForClass(program, prop, lifecycle);
   if (active.size === 0) {
     return false;

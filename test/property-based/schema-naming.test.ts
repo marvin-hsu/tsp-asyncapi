@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { isSafeComponentsKey, sanitizeDeclarationName } from "#core/naming.js";
 import { refFor } from "#emitter/lower/json-pointer.js";
 
@@ -64,11 +64,11 @@ describe("Unit: Schemas — key sanitizer properties", () => {
    * only restates that a legal name is legal, so the counters below keep the
    * claim honest as the generator or the sanitizer changes.
    */
-  it("produces a key inside the Components Object charset for any name", () => {
+  it("produces a key inside the Components Object charset for any name", async () => {
     let sanitized = 0;
     let markerEscaped = 0;
 
-    fc.assert(
+    await fc.assert(
       fc.property(fc.oneof(markedName, fc.string({ minLength: 1 })), (name) => {
         if (!isSafeComponentsKey(name)) sanitized++;
         if (!isSafeComponentsKey(name) && carriesMarkerRun(name)) markerEscaped++;
@@ -104,8 +104,8 @@ describe("Unit: Schemas — key sanitizer properties", () => {
    * carried the marker, so a later change to the generator cannot quietly
    * stop reaching it.
    */
-  it("keeps two names apart when one of them spells the marker", () => {
-    fc.assert(
+  it("keeps two names apart when one of them spells the marker", async () => {
+    await fc.assert(
       fc.property(markedName, markedName, (left, right) => {
         fc.pre(left !== right);
         expect(sanitizeDeclarationName(left)).not.toBe(sanitizeDeclarationName(right));
@@ -158,10 +158,10 @@ describe("Unit: Schemas — $ref properties", () => {
    * unchanged, which is worth holding but proves nothing about the escaping.
    * The counter is asserted below.
    */
-  it("builds a reference whose token decodes back to the key", () => {
+  it("builds a reference whose token decodes back to the key", async () => {
     let escaped = 0;
 
-    fc.assert(
+    await fc.assert(
       fc.property(pointerKey, (key) => {
         const ref = refFor(key).$ref;
         const token = ref.slice("#/components/schemas/".length);
@@ -180,10 +180,10 @@ describe("Unit: Schemas — $ref properties", () => {
    * no slash asserts only that a string with no slash has no slash. The
    * counter is asserted below.
    */
-  it("leaves no bare slash inside the token, so the pointer keeps its depth", () => {
+  it("leaves no bare slash inside the token, so the pointer keeps its depth", async () => {
     let hadSlash = 0;
 
-    fc.assert(
+    await fc.assert(
       fc.property(pointerKey, (key) => {
         if (key.includes("/")) hadSlash++;
         const token = refFor(key).$ref.slice("#/components/schemas/".length);

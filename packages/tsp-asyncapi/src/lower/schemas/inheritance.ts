@@ -318,11 +318,7 @@ export function resolveDiscriminator(program: Program, model: Model): Discrimina
  * @param model - The model to inspect
  */
 export function declareDiscriminatedHierarchy(walk: InheritanceWalk, model: Model): void {
-  for (
-    let ancestor: Model | undefined = model.baseModel;
-    ancestor !== undefined;
-    ancestor = ancestor.baseModel
-  ) {
+  for (let ancestor = model.baseModel; ancestor !== undefined; ancestor = ancestor.baseModel) {
     if (getDiscriminator(walk.program, ancestor) !== undefined) {
       walk.buildDeclarationRef(ancestor);
     }

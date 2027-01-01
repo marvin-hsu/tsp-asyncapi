@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { hasError } from "../../utils/diagnostics.js";
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { emitDocumentWithDiagnostics } from "../../utils/test-host.js";
 import { byCodePoint } from "../../utils/sort.js";
 import { schemasOf } from "../../utils/document.js";
@@ -59,7 +59,7 @@ describe("Property: order independence", () => {
    */
   it("emits the same document when the two messages swap places", async () => {
     await fc.assert(
-      fc.asyncProperty(
+      fc.property(
         fc.uniqueArray(fc.integer({ min: 0, max: 4 }), { minLength: 1, maxLength: 3 }),
         fc.uniqueArray(fc.integer({ min: 0, max: 4 }), { minLength: 1, maxLength: 3 }),
         leafType,
@@ -128,7 +128,7 @@ describe("Property: order independence", () => {
     let promoted = 0;
 
     await fc.assert(
-      fc.asyncProperty(
+      fc.property(
         fc.uniqueArray(fc.integer({ min: 0, max: 8 }), { minLength: 3, maxLength: 6 }),
         leafType,
         fc.integer({ min: 0, max: 1000 }),

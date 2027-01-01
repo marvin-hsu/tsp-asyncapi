@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import fc from "fast-check";
+import * as fc from "fast-check";
 
 import { lowerBindings } from "#emitter/lower/bindings.js";
 import { lowerServers } from "#emitter/lower/servers.js";
@@ -34,10 +34,10 @@ const keySet = (value: object): Set<string> => new Set(ownKeys(value));
 const isExtensionKey = (key: string): key is `x-${string}` => key.startsWith("x-");
 
 describe("Unit: lower transforms — the key set of a built map", () => {
-  it("keys the bindings by protocol, with nothing added and nothing lost", () => {
+  it("keys the bindings by protocol, with nothing added and nothing lost", async () => {
     let several = 0;
 
-    fc.assert(
+    await fc.assert(
       fc.property(bindingNodes(5), (nodes) => {
         if (nodes.length > 1) several++;
         const lowered = lowerBindings(nodes);
@@ -53,10 +53,10 @@ describe("Unit: lower transforms — the key set of a built map", () => {
     expect(several).toBeGreaterThan(0);
   });
 
-  it("keys the servers by name, with nothing added and nothing lost", () => {
+  it("keys the servers by name, with nothing added and nothing lost", async () => {
     let several = 0;
 
-    fc.assert(
+    await fc.assert(
       fc.property(serverNodes(5), (nodes) => {
         if (nodes.length > 1) several++;
         const lowered = lowerServers(nodes, noPromotions());
@@ -135,12 +135,12 @@ describe("Unit: lower transforms — the info object", () => {
     "externalDocs",
   ];
 
-  it("carries each field that says something, and no field the model invented", () => {
+  it("carries each field that says something, and no field the model invented", async () => {
     let blank = 0;
     let absent = 0;
     let extended = 0;
 
-    fc.assert(
+    await fc.assert(
       fc.property(infoNode, labelledText, labelledText, (drawn, description, termsOfService) => {
         // The two optional text fields carry their own expected answers, so
         // the assertions below never restate the blank rule.

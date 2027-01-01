@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { lowerDocument } from "#emitter/lower/document.js";
 import { resolvesInDocument } from "#emitter/lower/json-pointer.js";
 import { ASYNCAPI_VERSION } from "#core/constants.js";
@@ -74,11 +74,11 @@ const shapedService = fc.oneof(
 );
 
 describe("Integration: document assembly — a section exists when the model has one", () => {
-  it("mirrors the model, and omits an empty components section", () => {
+  it("mirrors the model, and omits an empty components section", async () => {
     let allEmpty = 0;
     let allFilled = 0;
 
-    fc.assert(
+    await fc.assert(
       fc.property(shapedService, (model) => {
         const sections = [
           model.servers.length,
@@ -136,12 +136,12 @@ describe("Integration: document assembly — a section exists when the model has
 });
 
 describe("Integration: document assembly — every reference an operation writes", () => {
-  it("resolves each operation reference in the document it was written into", () => {
+  it("resolves each operation reference in the document it was written into", async () => {
     let escaped = 0;
     let replies = 0;
     let messageRefs = 0;
 
-    fc.assert(
+    await fc.assert(
       fc.property(service(1), (model) => {
         if (model.channels.some((channel) => /[~/]/.test(channel.key))) escaped++;
 
@@ -175,10 +175,10 @@ describe("Integration: document assembly — every reference an operation writes
 });
 
 describe("Integration: document assembly — nothing is dropped or merged", () => {
-  it("keys each channel and each operation by the key its node carries", () => {
+  it("keys each channel and each operation by the key its node carries", async () => {
     let manyOperations = 0;
 
-    fc.assert(
+    await fc.assert(
       fc.property(shapedService, (model) => {
         // Resolve produces at most one operation per declared operation, so a
         // model with more operations than channels is what a hand-written one
@@ -254,12 +254,12 @@ describe("Integration: document assembly — the options that reach the head", (
     },
   );
 
-  it("writes an option field trimmed when it carries text, and never otherwise", () => {
+  it("writes an option field trimmed when it carries text, and never otherwise", async () => {
     let bothSet = 0;
     let neitherSet = 0;
     let paddedDraws = 0;
 
-    fc.assert(
+    await fc.assert(
       fc.property(shapedService, optionDraw, optionDraw, (model, id, contentType) => {
         const options: AsyncAPIEmitterOptions = {
           ...(id.input === undefined ? {} : { "asyncapi-id": id.input }),

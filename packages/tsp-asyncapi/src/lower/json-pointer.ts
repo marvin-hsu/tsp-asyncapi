@@ -198,7 +198,7 @@ function stepThrough(container: unknown, token: string): unknown {
  * @returns Whether the document holds a value at that location
  */
 function walk(root: unknown, pointer: string): boolean {
-  let current: unknown = root;
+  let current = root;
   for (const token of pointer.slice(LOCAL_REF_PREFIX.length).split("/")) {
     current = stepThrough(current, fromJsonPointerToken(token));
     if (current === undefined) {

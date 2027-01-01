@@ -16,7 +16,7 @@ export function resolveRef(doc: unknown, ref: string): unknown {
     .slice(2)
     .split("/")
     .map((step) => step.replaceAll("~1", "/").replaceAll("~0", "~"));
-  let node: unknown = doc;
+  let node = doc;
   for (const step of steps) {
     if (node === null || typeof node !== "object") return undefined;
     node = (node as Record<string, unknown>)[step];

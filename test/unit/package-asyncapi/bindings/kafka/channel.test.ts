@@ -318,7 +318,7 @@ describe("Unit: the @kafkaChannel decorator", () => {
 
     expect(
       Object.keys(present(channelsOf(doc)["orders.created"].bindings, "channel bindings")).sort(
-        (a: string, b: string) => a.localeCompare(b),
+        (a, b) => a.localeCompare(b),
       ),
     ).toEqual(["kafka", "mqtt"]);
   });
