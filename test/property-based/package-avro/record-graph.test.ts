@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import fc from "fast-check";
+import * as fc from "fast-check";
 import {
   emitAvro,
   expectInstanceRoundTrip,
@@ -184,7 +184,7 @@ async function expectGraphRoundTrips(source: string, fileCount: number): Promise
 describe("Property: Avro — a graph of records", () => {
   it("writes a usable schema for every record of an acyclic graph", async () => {
     await fc.assert(
-      fc.asyncProperty(recordGraph, async (records) => {
+      fc.property(recordGraph, async (records) => {
         await expectGraphRoundTrips(renderGraph(records), records.length);
       }),
       { numRuns: 120, seed: 20260825 },

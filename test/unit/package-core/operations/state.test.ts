@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from "vitest";
-import { Interface, Operation } from "@typespec/compiler";
+import { Operation } from "@typespec/compiler";
 import { TesterInstance } from "@typespec/compiler/testing";
 import { AsyncAPITester } from "#emitter/testing.js";
 import {
@@ -13,7 +13,7 @@ import { namespaceOf } from "../../../utils/namespace.js";
 /** Reads one operation of one interface of the `Test` namespace. */
 function operationOf(runner: TesterInstance, interfaceName: string, name: string): Operation {
   const namespace = namespaceOf(runner.program, "Test");
-  const declared: Interface | undefined = namespace.interfaces.get(interfaceName);
+  const declared = namespace.interfaces.get(interfaceName);
   const operation = declared?.operations.get(name);
   if (operation === undefined) {
     throw new Error(`The program declares no operation '${interfaceName}.${name}'.`);

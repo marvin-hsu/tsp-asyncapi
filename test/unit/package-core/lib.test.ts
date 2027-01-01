@@ -23,9 +23,7 @@ describe("Unit: the diagnostic catalogue", () => {
 
   it("sends no author to the official Protobuf emitter", () => {
     const rendered = Object.values(variants).map((message) =>
-      typeof message === "string"
-        ? message
-        : message({ name: "Order", package: "com.example", construct: "a union", scalar: "Money" }),
+      message({ name: "Order", package: "com.example", construct: "a union", scalar: "Money" }),
     );
 
     for (const text of rendered) expect(text).not.toMatch(/official Protobuf emitter/i);

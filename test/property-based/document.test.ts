@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { hasError } from "../utils/diagnostics.js";
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { emitDocumentWithDiagnostics } from "../utils/test-host.js";
 import { resolveRef } from "../utils/json-pointer.js";
 import { isSafeComponentsKey } from "#core/naming.js";
@@ -79,7 +79,7 @@ describe("Integration: emitted document properties", () => {
     let rewrittenDocs = 0;
 
     await fc.assert(
-      fc.asyncProperty(
+      fc.property(
         fc.uniqueArray(trickyName, { minLength: 1, maxLength: 4 }),
         fc.array(leafType, { minLength: 1, maxLength: 4 }),
         async (names, types) => {
@@ -153,7 +153,7 @@ describe("Integration: emitted document properties", () => {
     let duplicates = 0;
 
     await fc.assert(
-      fc.asyncProperty(
+      fc.property(
         fc.uniqueArray(trickyName, { minLength: 2, maxLength: 4 }),
         // Two declarations can still resolve to one key, no longer through
         // the marker since the sanitizer now keeps those apart. A shared

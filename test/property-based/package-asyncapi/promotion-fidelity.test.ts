@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { expectNoErrors } from "../../utils/diagnostics.js";
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { emitDocumentWithDiagnostics } from "../../utils/test-host.js";
 import {
   channelsOf,
@@ -99,7 +99,7 @@ describe("Property: a promoted fragment still says what its site said", () => {
     let contested = 0;
 
     await fc.assert(
-      fc.asyncProperty(sites, async (drawn) => {
+      fc.property(sites, async (drawn) => {
         const { doc, diagnostics } = await emitDocumentWithDiagnostics(sourceOf(drawn));
         // An error here means the generator built illegal TypeSpec. Fail
         // loudly rather than skipping, so the property cannot starve.

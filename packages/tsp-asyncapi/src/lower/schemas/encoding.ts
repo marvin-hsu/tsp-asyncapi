@@ -16,7 +16,7 @@ import {
   Union,
   getEncode,
 } from "@typespec/compiler";
-import { ReferenceObject, SchemaObject } from "../../types/index.js";
+import { SchemaObject } from "../../types/index.js";
 import { SCHEMA_FORMAT } from "tsp-asyncapi-core";
 import { SCALAR_SCHEMAS, buildScalarShapeWithDocs, isBuiltinScalar } from "./scalars.js";
 import { SchemaDiagnostics } from "./diagnostics.js";
@@ -311,7 +311,7 @@ function encodeUnion(
     if (branches?.length !== variants.length) {
       continue;
     }
-    const encoded = branches.map((branch: SchemaObject | ReferenceObject, index: number) => {
+    const encoded = branches.map((branch, index) => {
       const variant = variants[index].type;
       if (variant.kind !== "Scalar" || !encodingDescribes(encodeData, variant)) {
         return branch;

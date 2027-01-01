@@ -89,10 +89,7 @@ export class SchemaBuilder {
 
   public getSchemas(): Record<string, SchemaObject> {
     this.flushPendingSubtypes();
-    const schemas: Record<string, SchemaObject> = Object.create(null) as Record<
-      string,
-      SchemaObject
-    >;
+    const schemas = Object.create(null) as Record<string, SchemaObject>;
     for (const [key, value] of this.declarations.entries()) {
       schemas[key] = value;
     }
@@ -536,9 +533,7 @@ export class SchemaBuilder {
    * fallback.
    */
   private buildObjectSchemaFromProperties(properties: Iterable<ModelProperty>): SchemaObject {
-    const propertySchemas: Record<string, SchemaObject | ReferenceObject> = Object.create(
-      null,
-    ) as Record<string, SchemaObject | ReferenceObject>;
+    const propertySchemas = Object.create(null) as Record<string, SchemaObject | ReferenceObject>;
     const required: string[] = [];
     // Guards a wire-name collision between two distinct TypeSpec
     // properties; a property overriding one of the same name is already

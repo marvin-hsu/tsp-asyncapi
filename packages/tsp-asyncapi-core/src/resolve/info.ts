@@ -5,7 +5,7 @@
  * reach `info` from the service namespace: `@asyncTag` and `@externalDocs`.
  */
 
-import { Namespace, Program, Service, getDoc } from "@typespec/compiler";
+import { Program, Service, getDoc } from "@typespec/compiler";
 import { getInfo } from "../decorators/index.js";
 import { resolveExtensions } from "./extensions.js";
 import { buildTags } from "./tags.js";
@@ -44,7 +44,7 @@ export function resolveInfo(program: Program, service: Service | undefined): Inf
       extensions: {},
     };
   }
-  const target: Namespace = service.type;
+  const target = service.type;
   const custom = getInfo(program, target);
 
   return {

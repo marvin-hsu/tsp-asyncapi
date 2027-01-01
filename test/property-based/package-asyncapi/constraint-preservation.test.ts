@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { expectNoErrors } from "../../utils/diagnostics.js";
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { emitDocumentWithDiagnostics } from "../../utils/test-host.js";
 import { schemaOf, schemasOf } from "../../utils/document.js";
 import type { AsyncAPIDocument } from "#emitter/types/index.js";
@@ -188,7 +188,7 @@ describe("Property: no declared constraint is erased", () => {
     let withNestedAllOf = 0;
 
     await fc.assert(
-      fc.asyncProperty(
+      fc.property(
         // 2 or 3 user scalars, plus the property use site.
         fc
           .integer({ min: 3, max: 4 })
@@ -251,7 +251,7 @@ describe("Property: no declared constraint is erased", () => {
     let withNestedAllOf = 0;
 
     await fc.assert(
-      fc.asyncProperty(
+      fc.property(
         fc.integer({ min: 3, max: 4 }).chain((n) => numericChain(n)),
         async (levels) => {
           const schema = await emitChain("int32", levels);

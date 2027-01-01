@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { hasError } from "../../utils/diagnostics.js";
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { emitDocumentWithDiagnostics } from "../../utils/test-host.js";
 
 /**
@@ -244,7 +244,7 @@ describe("Integration: Schemas — no $ref carries sibling keywords", () => {
     let buryDocs = 0;
 
     await fc.assert(
-      fc.asyncProperty(programArb, async (draw) => {
+      fc.property(programArb, async (draw) => {
         const { doc, diagnostics } = await emitDocumentWithDiagnostics(render(draw));
 
         // The claim starts once the emitter has answered with a document.

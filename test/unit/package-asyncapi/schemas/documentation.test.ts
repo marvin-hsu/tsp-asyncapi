@@ -165,7 +165,7 @@ describe("Unit: Schemas — documentation and examples", () => {
     expect(() => builder.buildSchema(M)).not.toThrow();
 
     const props = resolvedProperties(builder, "M");
-    expect(Object.hasOwn(props.d as object, "examples")).toBe(false);
+    expect(Object.hasOwn(props.d, "examples")).toBe(false);
   });
 
   it("should omit (not null-fill) an example that serializes to undefined", async () => {
@@ -525,7 +525,7 @@ describe("Unit: Schemas — documentation and examples", () => {
     expect(() => builder.buildSchema(M)).not.toThrow();
 
     const props = resolvedProperties(builder, "M");
-    expect(Object.hasOwn(props.d as object, "examples")).toBe(false);
+    expect(Object.hasOwn(props.d, "examples")).toBe(false);
     expect(program.diagnostics).toHaveLength(1);
     expect(program.diagnostics[0].code).toBe("tsp-asyncapi/unserializable-example");
     expect(program.diagnostics[0].severity).toBe("warning");
